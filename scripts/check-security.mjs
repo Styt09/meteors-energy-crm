@@ -8,7 +8,7 @@ const checks = [
   ['salesperson lead creation assigns current user', /user\.role==='salesperson'&&resource==='leads'\)b\.assigned_to=user\.id/],
   ['update returns 404 for missing records', /if\(!Number\(result\.meta\.changes\|\|0\)\)return jsonError\(c,'Record not found',404\)/],
   ['upload validates file signature', /validFileSignature\(file\)/],
-  ['CI has read-only repository permission', /permissions:\\s+contents: read/],
+  ['CI has read-only repository permission', /permissions:\s+contents: read/],
   ['CI runs existing and security checks', /npm run check/],
   ['CI audits high severity dependency issues', /npm audit --audit-level=high/]
 ];
