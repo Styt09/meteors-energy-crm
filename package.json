@@ -10,7 +10,8 @@
     "db:migrate:remote": "wrangler d1 migrations apply meteors-crm-db --remote",
     "typecheck": "tsc --noEmit",
     "check:ui": "node scripts/check-ui.mjs",
-    "check": "npm run typecheck && npm run check:ui"
+    "check": "npm run typecheck && npm run check:ui && npm run check:security",
+    "check:security": "node scripts/check-security.mjs"
   },
   "dependencies": {
     "hono": "^4.6.12"
