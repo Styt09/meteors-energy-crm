@@ -79,6 +79,15 @@ Deployment documentation already lists rate limiting, account lockout, password 
 
 A separate GitHub Actions workflow runs on branch pushes and pull requests, with read-only repository permissions. It installs dependencies, runs the existing TypeScript/UI checks, and runs npm's high-severity dependency audit. This workflow does not deploy.
 
+## Remediations implemented in this PR branch
+
+- Salesperson lead and follow-up lists are scoped to records assigned to the signed-in user; new leads/follow-ups are assigned to that user.
+- Salesperson customer and quotation lists are scoped through assigned leads. Sales users cannot reassign leads, attach arbitrary customers, or create quotations for unassigned leads; updates are similarly scoped.
+- Updates and deletes now return 404 when no record is affected.
+- Uploads validate basic file signatures against the declared MIME type (PDF, JPEG, PNG, WEBP, plain text, XLSX/DOCX ZIP signatures). This is a basic type check, not malware scanning or full structural validation.
+- Wrangler is pinned to 4.169.1 and Workers types to 5.20261129.1 to resolve the dependency audit findings observed during CI.
+- The latest GitHub Actions checks passed: TypeScript/UI/source regression checks and `npm audit --audit-level=high`. The existing CRM CI check also passed; its Cloudflare deploy job was skipped for the pull request.
+
 ## Not performed
 
 No live deployment, secrets, production database, third-party account, or customer records were accessed. No changes were made to production DNS or Cloudflare resources. This report is not a substitute for a runtime security test or independent penetration test.
