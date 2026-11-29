@@ -10,14 +10,15 @@
     "db:migrate:remote": "wrangler d1 migrations apply meteors-crm-db --remote",
     "typecheck": "tsc --noEmit",
     "check:ui": "node scripts/check-ui.mjs",
-    "check": "npm run typecheck && npm run check:ui"
+    "check": "npm run typecheck && npm run check:ui && npm run check:security",
+    "check:security": "node scripts/check-security.mjs"
   },
   "dependencies": {
     "hono": "^4.6.12"
   },
   "devDependencies": {
-    "@cloudflare/workers-types": "^4.20241127.0",
+    "@cloudflare/workers-types": "5.20261129.1",
     "typescript": "^5.7.2",
-    "wrangler": "^3.99.0"
+    "wrangler": "4.169.1"
   }
 }
